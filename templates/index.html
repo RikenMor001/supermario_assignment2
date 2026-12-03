@@ -1,14 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Super Mario Dashboard</title>
+    <title>Super Mario C2 Dashboard</title>
     <meta http-equiv="refresh" content="30">
+    <style>
+        body { font-family: monospace; background: #111; color: #eee; margin: 2rem; }
+        .meta { color: #8f8; }
+        .latest { border: 3px solid #8f8; max-width: 100%; }
+        .grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+        .grid img { width: 220px; border: 1px solid #444; }
+    </style>
 </head>
 <body>
-    <h1>Super Mario Demo Dashboard</h1>
-    <p>This page refreshes every 30 seconds.</p>
-
-    <img src="/static/demo.png" width="800"
-         alt="Demonstration image">
+    <h1>Exfiltrated Screenshots</h1>
+    <p class="meta">
+        Received: {{ total }} &nbsp;|&nbsp; Refreshed: {{ now }}
+        {% if not latest %}&nbsp;|&nbsp; waiting for first beacon...{% endif %}
+    </p>
+    {% if latest %}
+        <img class="latest" src="/static/shots/{{ latest }}" alt="latest screenshot">
+        <div class="grid">
+            {% for s in shots %}<img src="/static/shots/{{ s }}" alt="">{% endfor %}
+        </div>
+    {% endif %}
 </body>
 </html>

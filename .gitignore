@@ -1,7 +1,11 @@
-venv/
+@'
 venv312/
 build/
 dist/
+*.spec
+trojan.log
+trojan.pid
+static/shots/
+static/demo.png
 __pycache__/
-*.pyc
-.env
+'@ | Set-Content .gitignore
